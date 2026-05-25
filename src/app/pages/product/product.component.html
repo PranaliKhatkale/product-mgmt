@@ -1,0 +1,132 @@
+<div class="box">
+
+<h2>Product Details</h2>
+
+<select [(ngModel)]="productName">
+
+<option>Select Product</option>
+
+<option *ngFor="let p of products">
+
+{{p}}
+
+</option>
+
+</select>
+
+
+<select [(ngModel)]="companyName">
+
+<option>Select Company</option>
+
+<option *ngFor="let c of companies">
+
+{{c}}
+
+</option>
+
+</select>
+
+
+<select [(ngModel)]="modelName">
+
+<option>Select Model</option>
+
+<option *ngFor="let m of models">
+
+{{m}}
+
+</option>
+
+</select>
+
+
+<input
+[(ngModel)]="quantity"
+placeholder="Quantity">
+
+
+<input
+[(ngModel)]="customerName"
+placeholder="Customer Name">
+
+
+<button
+(click)="save()">
+
+Save
+
+</button>
+
+
+<br>
+
+<input
+[(ngModel)]="search"
+placeholder="Search Customer">
+
+
+<table>
+
+<tr>
+
+<th>Product</th>
+<th>Company</th>
+<th>Model</th>
+<th>Qty</th>
+<th>Customer</th>
+<th>Action</th>
+
+</tr>
+
+
+<tr
+*ngFor="
+let r of paginatedRecords;
+let i=index
+">
+
+<td>{{r.product}}</td>
+
+<td>{{r.company}}</td>
+
+<td>{{r.model}}</td>
+
+<td>{{r.quantity}}</td>
+
+<td>{{r.customer}}</td>
+
+<td>
+
+<button
+(click)="edit(i)">
+Edit
+</button>
+
+<button
+(click)="delete(i)">
+Delete
+</button>
+
+</td>
+
+</tr>
+
+</table>
+
+
+<div class="paging">
+
+<button
+(click)="changePage(1)">
+1
+</button>
+
+<button
+(click)="changePage(2)">
+2
+</button>
+
+</div>
+
+</div>
